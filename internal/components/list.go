@@ -12,7 +12,7 @@ import (
 // === List item implimentation ==
 func listItemImpl(width int, title, suffix string, spacerStyle, style lipgloss.Style) string {
 	// Required space
-	space_width := width - lipgloss.Width(title) - lipgloss.Width(suffix)
+	space_width := max(0, width-lipgloss.Width(title)-lipgloss.Width(suffix))
 
 	// Join
 	ui := lipgloss.JoinHorizontal(lipgloss.Center, title, spacerStyle.Render(strings.Repeat(" ", space_width)), suffix)
